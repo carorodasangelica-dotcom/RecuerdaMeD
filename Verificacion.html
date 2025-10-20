@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verificación - RecuerdaMeD</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #0d6efd; /* Fondo azul */
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      position: relative;
+      font-family: Arial, sans-serif;
+    }
+
+    .card-container {
+      position: relative;
+      max-width: 400px;
+      width: 90%;
+    }
+
+    /* Flecha volver en esquina superior izquierda */
+    .flecha-volver {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 1.5rem;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    /* R en esquina superior derecha */
+    .letra-R {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 1.5rem;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .card-rosada {
+      background-color: #f8d7da; /* Rosado claro */
+      border-radius: 1.5rem;
+      padding: 3rem 1.5rem 2rem 1.5rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+      position: relative;
+    }
+
+    h4 {
+      font-weight: bold;
+      color: #000;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    p.subtitulo {
+      color: #000;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    p.subtitulo i {
+      display: block;
+      margin-top: 0.3rem;
+      font-size: 1.3rem;
+    }
+
+    .input-group-password {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #6c757d;
+    }
+
+    .form-control {
+      border-radius: 0.75rem;
+      padding: 0.75rem 0.75rem;
+      color: #495057;
+      border: 1px solid #ced4da;
+      box-shadow: none;
+    }
+
+    .form-control::placeholder {
+      color: #6c757d;
+    }
+
+    .btn-dark {
+      width: 100%;
+      border-radius: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .no-codigo {
+      margin-top: 1rem;
+      color: #333333a0; /* más suave, semi-negro */
+      font-weight: 500;
+    }
+
+    .reenviar {
+      color: #0d6efd;
+      font-weight: 600;
+      text-decoration: none;
+      margin-left: 0.3rem;
+    }
+
+    .reenviar:hover {
+      text-decoration: underline;
+    }
+
+    .volver {
+      display: block;
+      margin-top: 1rem;
+      color: #0d6efd;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .volver:hover {
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+
+<body>
+  <a href="Recuperarcontraseña.html" class="flecha-volver"><i class="bi bi-arrow-left"></i></a>
+  <span class="letra-R">R</span>
+
+  <div class="card-container">
+    <!-- Card rosada centrada -->
+    <div class="card-rosada">
+      <h4>Verificación</h4>
+      <p class="subtitulo">
+        Ingresa el código que te enviamos
+        <i class="bi bi-arrow-down"></i>
+      </p>
+
+      <form id="verificacionForm">
+        <!-- Código de verificación -->
+        <div class="mb-3">
+          <input type="text" id="codigo" class="form-control" placeholder="Código de verificación" required>
+        </div>
+
+        <!-- Nueva contraseña -->
+        <div class="input-group-password mb-3">
+          <input type="password" id="nuevaPassword" class="form-control" placeholder="Crea nueva contraseña" required>
+          <i class="bi bi-eye toggle-password" data-target="nuevaPassword"></i>
+        </div>
+
+        <!-- Confirmar contraseña -->
+        <div class="input-group-password mb-3">
+          <input type="password" id="confirmPassword" class="form-control" placeholder="Confirmar contraseña" required>
+          <i class="bi bi-eye toggle-password" data-target="confirmPassword"></i>
+        </div>
+
+        <button type="submit" class="btn btn-dark">Guardar nueva contraseña</button>
+
+        <!-- Texto y enlace en la misma línea -->
+        <p class="no-codigo">
+          ¿No recibiste el código?
+          <a href="Recuperarcontraseña.html" class="reenviar">Reenviar</a>
+        </p>
+
+        <a href="index.html" class="volver">Volver al inicio de sesión</a>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Mostrar / ocultar contraseñas
+    document.querySelectorAll('.toggle-password').forEach(function(icon) {
+      icon.addEventListener('click', function() {
+        const target = document.getElementById(this.dataset.target);
+        const type = target.type === 'password' ? 'text' : 'password';
+        target.type = type;
+        this.classList.toggle('bi-eye');
+        this.classList.toggle('bi-eye-slash');
+      });
+    });
+
+    // Validación simple simulada
+    document.getElementById('verificacionForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Contraseña guardada correctamente (simulado)');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
